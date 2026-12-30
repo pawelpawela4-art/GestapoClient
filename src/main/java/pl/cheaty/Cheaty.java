@@ -41,11 +41,40 @@ public class Cheaty implements ClientModInitializer {
             }
             wasDown = down;
             AutoDripstone.tick(client);
+            fastPlace(client);
+            handleBinds(client);
         });
 
         WorldRenderEvents.AFTER_TRANSLUCENT.register(Tracers::render);
         WorldRenderEvents.AFTER_TRANSLUCENT.register(NameTags::render);
         LOG.info("Phantom Client loaded");
+    }
+
+    private final java.util.Set<Module> held = java.util.EnumSet.noneOf(Module.class);
+
+    private static void fastPlace(MinecraftClient client) {
+        if (config.fastPlace && client.player != null && client.currentScreen == null
+                && client.player.getMainHandStack().getItem() instanceof net.minecraft.item.BlockItem) {
+            ((pl.cheaty.mixin.MinecraftClientAccessor) client).cheaty$setItemUseCooldown(0);
+        }
+    }
+
+    private void handleBinds(MinecraftClient client) {
+        boolean changed = false;
+        for (Module module : Module.values()) {
+            Integer key = config.binds.get(module.name());
+            boolean down = key != null && key > 0
+                    && InputUtil.isKeyPressed(client.getWindow().getHandle(), key);
+            if (!down) {
+                held.remove(module);
+            } else if (held.add(module) && client.player != null && client.currentScreen == null) {
+                module.toggle();
+                changed = true;
+                client.player.sendMessage(net.minecraft.text.Text.literal(
+                        module.label + (module.isOn() ? " ON" : " OFF")), true);
+            }
+        }
+        if (changed) config.save();
     }
 
     public static boolean isTarget(Entity e) {

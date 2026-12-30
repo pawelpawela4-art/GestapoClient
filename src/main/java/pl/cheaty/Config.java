@@ -14,6 +14,10 @@ public class Config {
     public boolean nameTags = false;
     public boolean autoDripstone = false;
     public boolean noPush = false;
+    public boolean fastPlace = false;
+    public boolean transparent = false;
+    public int color = 0;
+    public java.util.Map<String, Integer> binds = new java.util.HashMap<>();
     public float expand = 0.3f;
     public float range = 128f;
 
@@ -34,6 +38,8 @@ public class Config {
                 if (c != null) {
                     c.expand = clamp(c.expand, 0f, 1f);
                     c.range = clamp(c.range, 16f, 256f);
+                    c.color = Math.floorMod(c.color, 5);
+                    if (c.binds == null) c.binds = new java.util.HashMap<>();
                     return c;
                 }
             }
