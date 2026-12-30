@@ -1,0 +1,50 @@
+package pl.cheaty;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import net.fabricmc.loader.api.FabricLoader;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+public class Config {
+    public boolean hitbox = false;
+    public boolean tracers = false;
+    public boolean playersOnly = true;
+    public float expand = 0.3f;
+    public float range = 128f;
+
+    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
+
+    private static Path path() {
+        return FabricLoader.getInstance().getConfigDir().resolve("cheaty.json");
+    }
+
+    public static float clamp(float v, float min, float max) {
+        return Float.isFinite(v) ? Math.max(min, Math.min(max, v)) : min;
+    }
+
+    public static Config load() {
+        try {
+            if (Files.exists(path())) {
+                Config c = GSON.fromJson(Files.readString(path()), Config.class);
+                if (c != null) {
+                    c.expand = clamp(c.expand, 0f, 1f);
+                    c.range = clamp(c.range, 16f, 256f);
+                    return c;
+                }
+            }
+        } catch (Exception e) {
+            Cheaty.LOG.warn("Bad config, using defaults", e);
+        }
+        return new Config();
+    }
+
+    public void save() {
+        try {
+            Files.writeString(path(), GSON.toJson(this));
+        } catch (Exception e) {
+            Cheaty.LOG.warn("Cannot save config", e);
+        }
+    }
+}

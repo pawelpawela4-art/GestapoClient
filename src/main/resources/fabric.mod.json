@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "cheaty",
+  "version": "1.0.0",
+  "name": "Cheaty",
+  "environment": "client",
+  "entrypoints": { "client": ["pl.cheaty.Cheaty"] },
+  "mixins": ["cheaty.mixins.json"],
+  "depends": { "minecraft": "1.21.4", "fabricloader": ">=0.16.0", "fabric-api": "*", "java": ">=21" }
+}
