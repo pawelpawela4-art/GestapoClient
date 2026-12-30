@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "id": "cheaty",
-  "version": "1.0.0",
-  "name": "Cheaty",
+  "version": "2.0.0",
+  "name": "Phantom Client",
   "environment": "client",
   "entrypoints": { "client": ["pl.cheaty.Cheaty"] },
   "mixins": ["cheaty.mixins.json"],

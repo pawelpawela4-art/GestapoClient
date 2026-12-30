@@ -11,6 +11,9 @@ public class Config {
     public boolean hitbox = false;
     public boolean tracers = false;
     public boolean playersOnly = true;
+    public boolean nameTags = false;
+    public boolean autoDripstone = false;
+    public boolean noPush = false;
     public float expand = 0.3f;
     public float range = 128f;
 

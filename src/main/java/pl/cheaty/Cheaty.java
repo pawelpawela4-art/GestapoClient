@@ -3,7 +3,6 @@ package pl.cheaty;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.option.KeyBinding;
@@ -19,33 +18,34 @@ import org.slf4j.LoggerFactory;
 public class Cheaty implements ClientModInitializer {
     public static final Logger LOG = LoggerFactory.getLogger("cheaty");
     public static Config config = new Config();
-    public static KeyBinding menuKey;
+    public static final int MENU_KEY = GLFW.GLFW_KEY_P;
+    private boolean wasDown;
 
     @Override
     public void onInitializeClient() {
         config = Config.load();
-        menuKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
-                "Menu Cheaty", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_P, "Cheaty"));
-
         // Vanilla uses P for Social Interactions, so free the key.
         ClientLifecycleEvents.CLIENT_STARTED.register(client -> {
-            KeyBinding social = client.options.socialInteractionsKey;
-            if (social.equals(menuKey)) {
-                social.setBoundKey(InputUtil.UNKNOWN_KEY);
+            if (client.options.socialInteractionsKey.matchesKey(MENU_KEY, 0)) {
+                client.options.socialInteractionsKey.setBoundKey(InputUtil.UNKNOWN_KEY);
                 KeyBinding.updateKeysByCode();
                 client.options.write();
-                LOG.info("Unbound Social Interactions from the menu key");
             }
         });
 
+        // P is read straight from the window, so key binding conflicts cannot block it.
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            while (menuKey.wasPressed()) {
-                if (client.currentScreen == null) client.setScreen(new MenuScreen());
+            boolean down = InputUtil.isKeyPressed(client.getWindow().getHandle(), MENU_KEY);
+            if (down && !wasDown && client.player != null && client.currentScreen == null) {
+                client.setScreen(new MenuScreen());
             }
+            wasDown = down;
+            AutoDripstone.tick(client);
         });
 
         WorldRenderEvents.AFTER_TRANSLUCENT.register(Tracers::render);
-        LOG.info("Cheaty loaded");
+        WorldRenderEvents.AFTER_TRANSLUCENT.register(NameTags::render);
+        LOG.info("Phantom Client loaded");
     }
 
     public static boolean isTarget(Entity e) {
