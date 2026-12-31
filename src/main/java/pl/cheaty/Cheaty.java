@@ -43,10 +43,15 @@ public class Cheaty implements ClientModInitializer {
             AutoDripstone.tick(client);
             fastPlace(client);
             handleBinds(client);
+            AntyWlotka.tick(client);
+            airStuck(client);
         });
 
         WorldRenderEvents.AFTER_TRANSLUCENT.register(Tracers::render);
         WorldRenderEvents.AFTER_TRANSLUCENT.register(NameTags::render);
+        WorldRenderEvents.AFTER_TRANSLUCENT.register(Esp::render);
+        WorldRenderEvents.AFTER_TRANSLUCENT.register(HitboxOverlay::render);
+        AntyWlotka.registerHud();
         LOG.info("Phantom Client loaded");
     }
 
@@ -75,6 +80,15 @@ public class Cheaty implements ClientModInitializer {
             }
         }
         if (changed) config.save();
+    }
+
+    private static void airStuck(MinecraftClient client) {
+        if (config.airStuck && client.player != null && !client.player.isOnGround()
+                && !client.player.isTouchingWater() && !client.player.isClimbing()
+                && !client.player.getAbilities().flying) {
+            client.player.setVelocity(client.player.getVelocity().x * 0.8, 0, client.player.getVelocity().z * 0.8);
+            client.player.fallDistance = 0f;
+        }
     }
 
     public static boolean isTarget(Entity e) {

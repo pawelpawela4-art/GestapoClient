@@ -8,7 +8,11 @@ public enum Module {
     NAME_TAGS("Name Tags"),
     NO_PUSH("No Push"),
     PLAYERS_ONLY("Tylko gracze"),
-    TRANSPARENT("Przezroczyste GUI");
+    TRANSPARENT("Przezroczyste GUI"),
+    ESP("ESP"),
+    ANTY_WLOTKA("Anty Wlotka"),
+    AIR_STUCK("Air Stuck"),
+    HITBOX_OVERLAY("Normal Hitbox");
 
     public final String label;
 
@@ -27,6 +31,10 @@ public enum Module {
             case NO_PUSH -> c.noPush;
             case PLAYERS_ONLY -> c.playersOnly;
             case TRANSPARENT -> c.transparent;
+            case ESP -> c.esp;
+            case ANTY_WLOTKA -> c.antyWlotka;
+            case AIR_STUCK -> c.airStuck;
+            case HITBOX_OVERLAY -> c.hitboxOverlay;
         };
     }
 
@@ -41,6 +49,10 @@ public enum Module {
             case NO_PUSH -> c.noPush = !c.noPush;
             case PLAYERS_ONLY -> c.playersOnly = !c.playersOnly;
             case TRANSPARENT -> c.transparent = !c.transparent;
+            case ESP -> c.esp = !c.esp;
+            case ANTY_WLOTKA -> c.antyWlotka = !c.antyWlotka;
+            case AIR_STUCK -> c.airStuck = !c.airStuck;
+            case HITBOX_OVERLAY -> c.hitboxOverlay = !c.hitboxOverlay;
         }
     }
 }

@@ -24,7 +24,7 @@ public abstract class EntityMixin {
     private void cheaty$expand(CallbackInfoReturnable<Float> cir) {
         Entity self = (Entity) (Object) this;
         if (self.getWorld().isClient && Cheaty.config.hitbox && Cheaty.isTarget(self)) {
-            cir.setReturnValue(cir.getReturnValueF() + Config.clamp(Cheaty.config.expand, 0f, 1f));
+            cir.setReturnValue(cir.getReturnValueF() + Config.clamp(Cheaty.config.expand, 0f, 3f));
         }
     }
 }

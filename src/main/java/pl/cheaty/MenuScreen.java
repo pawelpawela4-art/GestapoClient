@@ -15,9 +15,9 @@ public class MenuScreen extends Screen {
     private static final String[] COLOR_NAMES = {"Tęcza", "Czerwony", "Fioletowy", "Cyjan", "Zielony"};
     private static final int[] COLORS = {0, RED, 0xFFA855F7, 0xFF22D3EE, 0xFF4ADE80};
     private static final Module[][] MODULES = {
-            {Module.HITBOX, Module.AUTO_DRIPSTONE, Module.FAST_PLACE},
-            {Module.TRACERS, Module.NAME_TAGS},
-            {Module.NO_PUSH, Module.PLAYERS_ONLY},
+            {Module.HITBOX, Module.AUTO_DRIPSTONE, Module.FAST_PLACE, Module.AIR_STUCK},
+            {Module.TRACERS, Module.NAME_TAGS, Module.ESP},
+            {Module.NO_PUSH, Module.PLAYERS_ONLY, Module.ANTY_WLOTKA},
             {Module.TRANSPARENT}
     };
     private static final String[] COMMANDS = {"on", "off", "kit"};
@@ -169,6 +169,10 @@ public class MenuScreen extends Screen {
             return true;
         }
         int ey = rowY(extraRow()), ex = contentX(), ew = contentW();
+        if (tab == 0 && inside(mx, my, ex, rowY(extraRow() + 1), ew, ROW_H)) {
+            Cheaty.config.hitboxColor = (Cheaty.config.hitboxColor + 1) % COLOR_NAMES.length;
+            return true;
+        }
         if (!inside(mx, my, ex, ey, ew, ROW_H)) return false;
         if (tab == 0 || tab == 1) {
             dragging = true;
