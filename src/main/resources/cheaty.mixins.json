@@ -2,6 +2,6 @@
   "required": true,
   "package": "pl.cheaty.mixin",
   "compatibilityLevel": "JAVA_21",
-  "client": ["EntityMixin", "ClientPlayerMixin", "MinecraftClientAccessor"],
+  "client": ["EntityMixin", "ClientPlayerMixin", "MinecraftClientAccessor", "WorldMixin"],
   "injectors": { "defaultRequire": 1 }
 }

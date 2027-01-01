@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "cheaty",
-  "version": "2.5.0",
+  "version": "2.7.0",
   "name": "Phantom Client",
   "environment": "client",
   "entrypoints": { "client": ["pl.cheaty.Cheaty"] },

@@ -9,16 +9,16 @@ import net.minecraft.util.math.MathHelper;
 import org.lwjgl.glfw.GLFW;
 
 public class MenuScreen extends Screen {
-    private static final int W = 340, H = 214, SIDE = 84, ROW = 31, ROW_H = 27;
+    private static final int W = 340, H = 266, SIDE = 84, ROW = 31, ROW_H = 27;
     private static final int RED = 0xFFFF1E3C, TEXT = 0xFFF1F1F6, MUTED = 0xFFA0757C;
     private static final String[] TABS = {"WALKA", "RENDER", "GRACZ", "GUI"};
     private static final String[] COLOR_NAMES = {"Tęcza", "Czerwony", "Fioletowy", "Cyjan", "Zielony"};
     private static final int[] COLORS = {0, RED, 0xFFA855F7, 0xFF22D3EE, 0xFF4ADE80};
     private static final Module[][] MODULES = {
             {Module.HITBOX, Module.AUTO_DRIPSTONE, Module.FAST_PLACE, Module.AIR_STUCK},
-            {Module.TRACERS, Module.NAME_TAGS, Module.ESP},
-            {Module.NO_PUSH, Module.PLAYERS_ONLY, Module.ANTY_WLOTKA},
-            {Module.TRANSPARENT}
+            {Module.TRACERS, Module.NAME_TAGS, Module.ESP, Module.BLOCK_ESP},
+            {Module.NO_PUSH, Module.PLAYERS_ONLY, Module.ANTY_WLOTKA, Module.COBWEB_PLACER, Module.CRYSTAL_OPTIMIZER, Module.ANTY_KOSTKA},
+            {Module.TRANSPARENT, Module.ARRAY_LIST, Module.CHAT_FILTER}
     };
     private static final String[] COMMANDS = {"on", "off", "kit"};
     private static final String[] COMMAND_LABELS = {"Efekty ON", "Efekty OFF", "Kit"};

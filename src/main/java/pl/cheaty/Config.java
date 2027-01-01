@@ -24,6 +24,13 @@ public class Config {
     public java.util.Map<String, Integer> binds = new java.util.HashMap<>();
     public float expand = 0.3f;
     public boolean hitboxOverlay = false;
+    public boolean arrayList = false;
+    public boolean chatFilter = false;
+    public String chatFilterText = "";
+    public boolean blockEsp = false;
+    public boolean cobwebPlacer = false;
+    public boolean crystalOptimizer = false;
+    public boolean antyKostka = false;
     public int hitboxColor = 0;
     public float range = 128f;
 

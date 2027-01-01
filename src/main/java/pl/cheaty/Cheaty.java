@@ -45,13 +45,18 @@ public class Cheaty implements ClientModInitializer {
             handleBinds(client);
             AntyWlotka.tick(client);
             airStuck(client);
+            crystalOptimizer(client);
+            AntyKostka.tick(client);
         });
 
         WorldRenderEvents.AFTER_TRANSLUCENT.register(Tracers::render);
         WorldRenderEvents.AFTER_TRANSLUCENT.register(NameTags::render);
         WorldRenderEvents.AFTER_TRANSLUCENT.register(Esp::render);
         WorldRenderEvents.AFTER_TRANSLUCENT.register(HitboxOverlay::render);
+        WorldRenderEvents.AFTER_TRANSLUCENT.register(BlockEsp::render);
         AntyWlotka.registerHud();
+        ArrayList.registerHud();
+        ChatFilter.register();
         LOG.info("Phantom Client loaded");
     }
 
@@ -73,10 +78,14 @@ public class Cheaty implements ClientModInitializer {
             if (!down) {
                 held.remove(module);
             } else if (held.add(module) && client.player != null && client.currentScreen == null) {
-                module.toggle();
-                changed = true;
-                client.player.sendMessage(net.minecraft.text.Text.literal(
-                        module.label + (module.isOn() ? " ON" : " OFF")), true);
+                if (module == Module.ANTY_KOSTKA) {
+                    AntyKostka.restore(client);
+                } else {
+                    module.toggle();
+                    changed = true;
+                    client.player.sendMessage(net.minecraft.text.Text.literal(
+                            module.label + (module.isOn() ? " ON" : " OFF")), true);
+                }
             }
         }
         if (changed) config.save();
@@ -88,6 +97,13 @@ public class Cheaty implements ClientModInitializer {
                 && !client.player.getAbilities().flying) {
             client.player.setVelocity(client.player.getVelocity().x * 0.8, 0, client.player.getVelocity().z * 0.8);
             client.player.fallDistance = 0f;
+        }
+    }
+
+    private static void crystalOptimizer(MinecraftClient client) {
+        if (config.crystalOptimizer && client.player != null
+                && client.player.getMainHandStack().isOf(net.minecraft.item.Items.END_CRYSTAL)) {
+            ((pl.cheaty.mixin.MinecraftClientAccessor) client).cheaty$setItemUseCooldown(0);
         }
     }
 

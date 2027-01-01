@@ -12,7 +12,13 @@ public enum Module {
     ESP("ESP"),
     ANTY_WLOTKA("Anty Wlotka"),
     AIR_STUCK("Air Stuck"),
-    HITBOX_OVERLAY("Normal Hitbox");
+    HITBOX_OVERLAY("Normal Hitbox"),
+    ARRAY_LIST("ArrayList"),
+    CHAT_FILTER("Chat Filter"),
+    BLOCK_ESP("BlockESP"),
+    COBWEB_PLACER("CobwebPlacer"),
+    CRYSTAL_OPTIMIZER("Crystal Optimizer"),
+    ANTY_KOSTKA("Anty Kostka");
 
     public final String label;
 
@@ -35,6 +41,12 @@ public enum Module {
             case ANTY_WLOTKA -> c.antyWlotka;
             case AIR_STUCK -> c.airStuck;
             case HITBOX_OVERLAY -> c.hitboxOverlay;
+            case ARRAY_LIST -> c.arrayList;
+            case CHAT_FILTER -> c.chatFilter;
+            case BLOCK_ESP -> c.blockEsp;
+            case COBWEB_PLACER -> c.cobwebPlacer;
+            case CRYSTAL_OPTIMIZER -> c.crystalOptimizer;
+            case ANTY_KOSTKA -> c.antyKostka;
         };
     }
 
@@ -53,6 +65,12 @@ public enum Module {
             case ANTY_WLOTKA -> c.antyWlotka = !c.antyWlotka;
             case AIR_STUCK -> c.airStuck = !c.airStuck;
             case HITBOX_OVERLAY -> c.hitboxOverlay = !c.hitboxOverlay;
+            case ARRAY_LIST -> c.arrayList = !c.arrayList;
+            case CHAT_FILTER -> c.chatFilter = !c.chatFilter;
+            case BLOCK_ESP -> c.blockEsp = !c.blockEsp;
+            case COBWEB_PLACER -> c.cobwebPlacer = !c.cobwebPlacer;
+            case CRYSTAL_OPTIMIZER -> c.crystalOptimizer = !c.crystalOptimizer;
+            case ANTY_KOSTKA -> c.antyKostka = !c.antyKostka;
         }
     }
 }
